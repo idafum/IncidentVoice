@@ -15,11 +15,16 @@ struct NewIncidentView: View {
     
     var body: some View {
         VStack {
+            //Title
             Text("Create a new Incident")
+                .font(.title)
+                .fontWeight(.bold)
             
             //Display the State
             Text(incidentStatus.rawValue)
             
+            
+            Text("Choose Incident Type")
             Picker(selection: $selectedIncidentType, label: Text("Select incident type")) {
                 //Iterate over the incidentType as a collection
                 ForEach(IncidentType.allCases, id: \.self) {incidentType in
@@ -27,7 +32,7 @@ struct NewIncidentView: View {
                 }
             }
             
-            
+            Text("Enter Incident Details")
             TextEditor(text: $incidentDescription)
 
         }
