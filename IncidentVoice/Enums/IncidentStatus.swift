@@ -5,6 +5,6 @@
 //  Created by Somtochukwu Idafum on 2026-08-03.
 //
 
-enum IncidentStatus: String {
+enum IncidentStatus: String, Codable {
     case draft = "draft"
 }
