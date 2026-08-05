@@ -8,8 +8,29 @@
 import SwiftUI
 
 struct NewIncidentView: View {
+    @State private var incidentStatus: IncidentStatus = .draft
+    @State private var selectedIncidentType: IncidentType = .safetyConcern
+    @State private var incidentDescription: String = "Enter incident Description"
+    
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack {
+            Text("Create a new Incident")
+            
+            //Display the State
+            Text(incidentStatus.rawValue)
+            
+            Picker(selection: $selectedIncidentType, label: Text("Select incident type")) {
+                //Iterate over the incidentType as a collection
+                ForEach(IncidentType.allCases, id: \.self) {incidentType in
+                    Text(incidentType.rawValue).tag(incidentType)
+                }
+            }
+            
+            
+            TextEditor(text: $incidentDescription)
+
+        }
     }
 }
 
