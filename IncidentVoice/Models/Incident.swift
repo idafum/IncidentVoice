@@ -6,19 +6,20 @@
 //
 
 import Foundation
+import SwiftData
 
-class Incident {
-    let createdAt: Date
-    let createdBy: String
-    let incidentType: IncidentType
-    let description: String
-    let status: IncidentStatus
+@Model class Incident {
+    var createdAt: Date
+    var createdBy: String
+    var incidentType: IncidentType
+    var incidentDescription: String
+    var status: IncidentStatus
     
-    init(createdAt: Date = .now, createdBy: String, incidentType: IncidentType, description: String, status: IncidentStatus = .draft) {
+    init(createdAt: Date = .now, createdBy: String, incidentType: IncidentType, incidentDescription: String, status: IncidentStatus = .draft) {
         self.createdAt = createdAt
         self.createdBy = createdBy
         self.incidentType = incidentType
-        self.description = description
+        self.incidentDescription = incidentDescription
         self.status = status
     }
 }
