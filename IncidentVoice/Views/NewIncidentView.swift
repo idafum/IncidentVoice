@@ -14,7 +14,7 @@ struct NewIncidentView: View {
     
     
     var body: some View {
-        VStack {
+        VStack(alignment: .leading, spacing: 24) {
             //Title
             Text("Create a new Incident")
                 .font(.title)
@@ -34,8 +34,9 @@ struct NewIncidentView: View {
             
             Text("Enter Incident Details")
             TextEditor(text: $incidentDescription)
-
         }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading) //Use full available width
     }
 }
 
